@@ -69,6 +69,27 @@ test("Chinese browser tags, fallback languages, invalid preferences and blocked 
   assert.equal(load({ languages: ["fr-FR"] }).api.locale, "en");
 });
 
+test("saved Traditional Chinese preference uses the zh-TW dictionary and Intl locale", () => {
+  const { api, document } = load({ saved: "zh-TW", languages: ["zh-CN"] });
+  assert.equal(api.locale, "zh-TW");
+  assert.equal(api.intlLocale, "zh-TW");
+  assert.equal(document.documentElement.lang, "zh-TW");
+  assert.equal(api.t("Language"), "語言");
+  assert.equal(api.t("{count} tasks", { count: 3 }), "3 個任務");
+  assert.equal(api.t("__proto__"), "__proto__");
+});
+
+test("Traditional Chinese browser tags map to zh-TW, others stay on zh-CN", () => {
+  for (const tag of ["zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW", "ZH-tw"]) {
+    assert.equal(load({ languages: [tag] }).api.locale, "zh-TW", tag);
+  }
+  for (const tag of ["zh-Hans-TW", "zh-Hans-HK", "zh-CN", "zh"]) {
+    assert.equal(load({ languages: [tag] }).api.locale, "zh-CN", tag);
+  }
+  assert.equal(load({ languages: ["fr-FR", "zh-TW"] }).api.locale, "zh-TW");
+  assert.equal(load({ saved: "zh-CN", languages: ["zh-TW"] }).api.locale, "zh-CN");
+});
+
 test("existing English and Turkish preferences and formatting are preserved", () => {
   const english = load({ saved: "en", languages: ["zh-CN"] }).api;
   const turkish = load({ saved: "tr", languages: ["zh-CN"] }).api;

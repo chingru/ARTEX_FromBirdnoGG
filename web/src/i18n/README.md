@@ -5,11 +5,12 @@ components, module constants, toasts and non-React helpers; missing keys fall ba
 to English. Keep keys, `{name}` placeholders, HTML formatting tags, Go template
 actions and literal command/API examples intact when adding translations.
 
-The registered locales are English (`en`), Turkish (`tr`) and Simplified Chinese
-(`zh-CN`). The Preferences language control renders `LOCALES` directly. A saved
+The registered locales are English (`en`), Turkish (`tr`), Simplified Chinese
+(`zh-CN`) and Traditional Chinese (`zh-TW`). The Preferences language control renders `LOCALES` directly. A saved
 `artex.locale` browser preference takes priority over browser language detection;
 otherwise an exact language tag, then its base language, is matched. Chinese
-browser variants use the available Simplified Chinese dictionary. Static export
+browser tags are split by script: `zh-Hant*`, `zh-TW`, `zh-HK` and `zh-MO` use the
+Traditional Chinese dictionary, every other Chinese tag uses Simplified Chinese. Static export
 and unsupported languages retain the English default. Switching language saves
 the preference and reloads the page, following the existing module-level design.
 
@@ -25,5 +26,8 @@ language detection, persistence, English fallback and prototype-safe lookups.
 The initial Simplified Chinese dictionary reuses Chinese wording from this
 repository's parent of commit `e233c02` (the English translation migration), with
 additional translations for current functionality and normalized UI terminology.
+The Traditional Chinese dictionary was derived from the Simplified Chinese one
+with OpenCC (`s2twp`, Taiwan phrasing) and then normalized to Taiwan software and
+security terminology (e.g. 工作階段, 範本, 網域, 封存, 掛鉤, 「」 quotation marks).
 This only localizes interface text; backend data, user content, model responses,
 protocol identifiers and tool output are not rewritten.
